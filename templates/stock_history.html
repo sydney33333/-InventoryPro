@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock History | InventoryPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <header class="topbar">
+        <h2>{{ business.business_name }}</h2>
+        <span>Admin Dashboard</span>
+    </header>
+
+    {% include 'sidebar.html' %}
+
+    <main class="main-content stock-history-page">
+
+        <div class="stock-history-header">
+            <div>
+                <h1>Stock Movement History</h1>
+                <p>Track and review all recorded stock additions and reductions.</p>
+            </div>
+
+            <a href="/stock" class="history-action-button">
+                + Record Movement
+            </a>
+        </div>
+
+        <section class="history-summary">
+            <div class="history-summary-icon">↕</div>
+            <div>
+                <span>TRANSACTION LOG</span>
+                <h2>Stock Transactions</h2>
+                <p>A complete record of inventory movements.</p>
+            </div>
+        </section>
+
+        <section class="stock-history-card">
+
+            <div class="stock-history-card-header">
+                <div>
+                    <h2>Transaction Records</h2>
+                    <p>Review individual stock movements below.</p>
+                </div>
+
+                <span class="history-record-label">Movement History</span>
+            </div>
+
+            <!-- DESKTOP AND TABLET TABLE -->
+            <div class="stock-history-table-wrapper desktop-history-view">
+
+                <table class="stock-history-table">
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Product</th>
+                            <th>SKU</th>
+                            <th>Movement</th>
+                            <th>Quantity</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for movement in movements %}
+                        <tr>
+                            <td class="history-date">
+                                {{ movement.created_at }}
+                            </td>
+
+                            <td class="history-product">
+                                {{ movement.name }}
+                            </td>
+
+                            <td>
+                                <span class="history-sku">
+                                    {{ movement.sku }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {% if movement.movement_type == "IN" %}
+                                    <span class="history-movement stock-in">
+                                        <span>+</span> Stock In
+                                    </span>
+                                {% else %}
+                                    <span class="history-movement stock-out">
+                                        <span>−</span> Stock Out
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td class="history-quantity">
+                                {{ movement.quantity }}
+                            </td>
+
+                            <td class="history-notes">
+                                {{ movement.notes or "-" }}
+                            </td>
+                        </tr>
+
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="history-empty">
+                                <div class="empty-history-icon">↕</div>
+                                <strong>No stock movements yet</strong>
+                                <p>Your recorded stock additions and reductions will appear here.</p>
+                                <a href="/stock">Record your first movement</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            </div>
+
+            <!-- MOBILE TRANSACTION CARDS -->
+            <div class="mobile-history-view">
+
+                {% for movement in movements %}
+                <article class="mobile-history-card">
+
+                    <div class="mobile-history-top">
+                        <div>
+                            <span class="mobile-history-label">PRODUCT</span>
+                            <h3>{{ movement.name }}</h3>
+                        </div>
+
+                        {% if movement.movement_type == "IN" %}
+                            <span class="history-movement stock-in">
+                                <span>+</span> Stock In
+                            </span>
+                        {% else %}
+                            <span class="history-movement stock-out">
+                                <span>−</span> Stock Out
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <div class="mobile-history-details">
+
+                        <div class="mobile-history-detail">
+                            <span>SKU</span>
+                            <strong>{{ movement.sku }}</strong>
+                        </div>
+
+                        <div class="mobile-history-detail">
+                            <span>QUANTITY</span>
+                            <strong class="mobile-history-quantity">
+                                {{ movement.quantity }}
+                            </strong>
+                        </div>
+
+                        <div class="mobile-history-detail mobile-history-date">
+                            <span>DATE & TIME</span>
+                            <strong>{{ movement.created_at }}</strong>
+                        </div>
+
+                        <div class="mobile-history-detail mobile-history-notes">
+                            <span>NOTES</span>
+                            <strong>{{ movement.notes or "-" }}</strong>
+                        </div>
+
+                    </div>
+
+                </article>
+
+                {% else %}
+                <div class="mobile-history-empty">
+                    <div class="empty-history-icon">↕</div>
+                    <strong>No stock movements yet</strong>
+                    <p>Your recorded stock additions and reductions will appear here.</p>
+                    <a href="/stock">Record your first movement</a>
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <div class="history-table-footer">
+                <span>InventoryPro · Stock Movement Records</span>
+                <a href="/stock">Manage Stock →</a>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

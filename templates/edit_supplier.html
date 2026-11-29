@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Supplier | InventoryPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <header class="topbar">
+        <h2>{{ business.business_name }}</h2>
+        <span>Supplier Management</span>
+    </header>
+
+    {% include 'sidebar.html' %}
+
+    <main class="main-content edit-supplier-page">
+
+        <div class="edit-product-header">
+            <div>
+                <span class="edit-product-eyebrow">SUPPLIER MANAGEMENT</span>
+                <h1>Edit Supplier</h1>
+                <p>Update supplier contact information and business details.</p>
+            </div>
+
+            <a href="/suppliers" class="edit-product-back">
+                ← Back to Suppliers
+            </a>
+        </div>
+
+        <div class="edit-product-layout">
+
+            <!-- SUPPLIER EDITING FORM -->
+            <section class="stat-card edit-product-card">
+
+                <div class="edit-product-section-heading">
+                    <div>
+                        <h2>Supplier Information</h2>
+                        <p>Keep your supplier records accurate and up to date.</p>
+                    </div>
+
+                    <span class="edit-product-id">
+                        Supplier #{{ supplier.id }}
+                    </span>
+                </div>
+
+                <form action="/edit-supplier/{{ supplier.id }}"
+                      method="POST"
+                      class="edit-product-form">
+
+                    <div class="edit-product-fields">
+
+                        <div class="edit-product-field">
+                            <label for="supplier_name">Supplier Name</label>
+                            <input
+                                type="text"
+                                id="supplier_name"
+                                name="supplier_name"
+                                value="{{ supplier.supplier_name }}"
+                                placeholder="Enter supplier name"
+                                required
+                            >
+                        </div>
+
+                        <div class="edit-product-field">
+                            <label for="contact_person">Contact Person</label>
+                            <input
+                                type="text"
+                                id="contact_person"
+                                name="contact_person"
+                                value="{{ supplier.contact_person or '' }}"
+                                placeholder="Enter contact person"
+                            >
+                        </div>
+
+                        <div class="edit-product-field">
+                            <label for="phone">Phone Number</label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                value="{{ supplier.phone or '' }}"
+                                placeholder="Enter phone number"
+                            >
+                        </div>
+
+                        <div class="edit-product-field">
+                            <label for="email">Email Address</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                value="{{ supplier.email or '' }}"
+                                placeholder="Enter email address"
+                            >
+                        </div>
+
+                        <div class="edit-product-field full-width">
+                            <label for="address">Address</label>
+                            <textarea
+                                id="address"
+                                name="address"
+                                rows="4"
+                                placeholder="Enter supplier address"
+                            >{{ supplier.address or '' }}</textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="edit-product-footer">
+                        <a href="/suppliers" class="edit-product-cancel">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="edit-product-save">
+                            Save Changes
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- SUPPLIER INFORMATION PANEL -->
+            <aside class="stat-card edit-product-info">
+
+                <div class="edit-product-icon">✦</div>
+
+                <h3>Supplier Management</h3>
+
+                <p>
+                    Maintain accurate supplier information to help manage
+                    purchasing relationships and keep your inventory organized.
+                </p>
+
+                <div class="edit-product-tip">
+                    <strong>Keep contacts updated</strong>
+                    <span>
+                        Ensure phone numbers and email addresses are correct
+                        so suppliers can be reached when needed.
+                    </span>
+                </div>
+
+                <div class="edit-product-tip">
+                    <strong>Maintain accurate records</strong>
+                    <span>
+                        Keep supplier names and addresses updated to make
+                        purchasing and supplier management easier.
+                    </span>
+                </div>
+
+                <a href="/suppliers" class="edit-product-directory">
+                    View Supplier Directory →
+                </a>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

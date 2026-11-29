@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Product | InventoryPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <header class="topbar">
+        <h2>{{ business.business_name }}</h2>
+        <span>Product Management</span>
+    </header>
+
+    {% include 'sidebar.html' %}
+
+    <main class="main-content edit-product-page">
+
+        <div class="edit-product-header">
+            <div>
+                <span class="edit-product-eyebrow">PRODUCT MANAGEMENT</span>
+                <h1>Edit Product</h1>
+                <p>Update product details, pricing and stock information.</p>
+            </div>
+
+            <a href="/products" class="edit-back-button">
+                ← Back to Products
+            </a>
+        </div>
+
+        <form action="/edit-product/{{ product.id }}"
+              method="POST"
+              class="edit-product-form">
+
+            <div class="edit-form-heading">
+                <div>
+                    <h2>Product Information</h2>
+                    <p>Make your changes below and save the updated product.</p>
+                </div>
+
+                <span class="edit-product-id">
+                    Product #{{ product.id }}
+                </span>
+            </div>
+
+            <div class="edit-form-grid">
+
+                <div class="edit-field">
+                    <label for="name">Product Name</label>
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           value="{{ product.name }}"
+                           placeholder="Enter product name"
+                           required>
+                </div>
+
+                <div class="edit-field">
+                    <label for="sku">SKU</label>
+                    <input type="text"
+                           id="sku"
+                           name="sku"
+                           value="{{ product.sku }}"
+                           placeholder="Enter SKU"
+                           required>
+                </div>
+
+                <div class="edit-field">
+                    <label for="category">Category</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select Category</option>
+                        {% for category in categories %}
+                        <option value="{{ category.name }}"
+                            {% if product.category == category.name %}selected{% endif %}>
+                            {{ category.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="edit-field">
+                    <label for="supplier_id">Supplier</label>
+                    <select id="supplier_id" name="supplier_id">
+                        <option value="">No supplier assigned</option>
+                        {% for supplier in suppliers %}
+                        <option value="{{ supplier.id }}"
+                            {% if product.supplier_id == supplier.id %}selected{% endif %}>
+                            {{ supplier.supplier_name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="edit-field">
+                    <label for="buying_price">
+                        Buying Price ({{ business.currency }})
+                    </label>
+                    <input type="number"
+                           id="buying_price"
+                           name="buying_price"
+                           step="0.01"
+                           min="0"
+                           value="{{ product.buying_price }}"
+                           required>
+                </div>
+
+                <div class="edit-field">
+                    <label for="selling_price">
+                        Selling Price ({{ business.currency }})
+                    </label>
+                    <input type="number"
+                           id="selling_price"
+                           name="selling_price"
+                           step="0.01"
+                           min="0"
+                           value="{{ product.selling_price }}"
+                           required>
+                </div>
+
+                <div class="edit-field">
+                    <label for="quantity">Quantity</label>
+                    <input type="number"
+                           id="quantity"
+                           name="quantity"
+                           min="0"
+                           value="{{ product.quantity }}"
+                           required>
+                </div>
+
+                <div class="edit-field">
+                    <label for="reorder_level">Reorder Level</label>
+                    <input type="number"
+                           id="reorder_level"
+                           name="reorder_level"
+                           min="0"
+                           value="{{ product.reorder_level }}"
+                           required>
+                </div>
+
+            </div>
+
+            <div class="edit-form-footer">
+                <a href="/products" class="edit-cancel-button">
+                    Cancel
+                </a>
+
+                <button type="submit" class="edit-save-button">
+                    Save Changes
+                </button>
+            </div>
+
+        </form>
+
+    </main>
+
+</div>
+
+</body>
+</html>

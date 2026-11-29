@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories | InventoryPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <header class="topbar">
+        <h2>{{ business.business_name }}</h2>
+        <span>Admin Dashboard</span>
+    </header>
+
+   {% include 'sidebar.html' %}
+
+    <main class="main-content categories-page">
+
+        <div class="categories-header">
+            <div>
+                <span class="categories-eyebrow">INVENTORY ORGANIZATION</span>
+                <h1>Product Categories</h1>
+                <p>Organize and manage your inventory categories.</p>
+            </div>
+
+            <a href="#add-category" class="category-add-shortcut">
+                + Add Category
+            </a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="categories-layout">
+
+            <!-- ADD CATEGORY -->
+            <section class="category-form-card" id="add-category">
+
+                <div class="category-card-heading">
+                    <div class="category-heading-icon">+</div>
+                    <div>
+                        <h2>Create Category</h2>
+                        <p>Add a new inventory category.</p>
+                    </div>
+                </div>
+
+                <form action="/add-category" method="POST" class="category-entry-form">
+
+                    <div class="category-input-group">
+                        <label for="category_name">Category Name</label>
+                        <input
+                            type="text"
+                            id="category_name"
+                            name="category_name"
+                            placeholder="e.g. Electronics"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="category-submit-button">
+                        Create Category
+                    </button>
+
+                </form>
+
+                <div class="category-form-note">
+                    <strong>Organization tip</strong>
+                    <p>Use clear category names to make products easier to find and manage.</p>
+                </div>
+
+            </section>
+
+            <!-- CATEGORY LIST -->
+            <section class="category-list-card">
+
+                <div class="category-list-heading">
+                    <div>
+                        <h2>All Categories</h2>
+                        <p>Manage your existing product groups.</p>
+                    </div>
+
+                    <span class="category-count-label">
+                        {{ categories|length }} Categories
+                    </span>
+                </div>
+
+                <div class="category-table-wrapper">
+                    <table class="category-table">
+                        <thead>
+                            <tr>
+                                <th>Category Name</th>
+                                <th>Products</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for category in categories %}
+                            <tr>
+                                <td>
+                                    <div class="category-name-cell">
+                                        <span class="category-name-icon">▦</span>
+                                        <strong>{{ category.name }}</strong>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <span class="category-product-count">
+                                        {{ category.product_count }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {% if category.product_count == 0 %}
+                                    <form
+                                        action="/delete-category/{{ category.name }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Are you sure you want to delete this category?');"
+                                    >
+                                        <button type="submit" class="category-delete-button">
+                                            Delete
+                                        </button>
+                                    </form>
+                                    {% else %}
+                                    <span class="category-in-use">
+                                        In use
+                                    </span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+
+                            {% else %}
+                            <tr>
+                                <td colspan="3" class="category-empty">
+                                    <span>▦</span>
+                                    <strong>No categories found</strong>
+                                    <p>Create your first category to organize your products.</p>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="category-list-footer">
+                    <span>InventoryPro · Category Management</span>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

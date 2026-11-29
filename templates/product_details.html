@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} | InventoryPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <header class="topbar">
+        <h2>{{ business.business_name }}</h2>
+        <span>Admin Dashboard</span>
+    </header>
+
+    {% include 'sidebar.html' %}
+    <main class="main-content product-details-page">
+
+        <!-- PAGE HEADER -->
+        <div class="product-details-header">
+            <div>
+                <span class="page-eyebrow">INVENTORY / PRODUCT DETAILS</span>
+                <h1>{{ product.name }}</h1>
+                <p>Product information, stock levels and identification.</p>
+            </div>
+
+            <a href="/products" class="back-products-button">
+                ← Back to Products
+            </a>
+        </div>
+
+        <!-- PRODUCT OVERVIEW -->
+        <section class="product-overview-card">
+
+            <div class="product-overview-main">
+                <div class="product-initial">
+                    {{ product.name[:1]|upper }}
+                </div>
+
+                <div class="product-overview-text">
+                    <h2>{{ product.name }}</h2>
+                    <span class="product-sku-label">SKU: {{ product.sku }}</span>
+                    <div class="product-category-label">
+                        {{ product.category or 'Uncategorized' }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-overview-status">
+                {% if product.quantity == 0 %}
+                    <span class="out-of-stock">Out of Stock</span>
+                {% elif product.quantity <= product.reorder_level %}
+                    <span class="low-stock">Low Stock</span>
+                {% else %}
+                    <span class="in-stock">In Stock</span>
+                {% endif %}
+            </div>
+
+        </section>
+
+        <!-- PRODUCT STATISTICS -->
+        <div class="product-metrics-grid">
+
+            <div class="product-metric-card">
+                <span>Current Quantity</span>
+                <strong>{{ product.quantity }}</strong>
+                <small>Available units</small>
+            </div>
+
+            <div class="product-metric-card">
+                <span>Buying Price</span>
+                <strong>{{ business.currency }} {{ "%.2f"|format(product.buying_price) }}</strong>
+                <small>Cost per unit</small>
+            </div>
+
+            <div class="product-metric-card">
+                <span>Selling Price</span>
+                <strong>{{ business.currency }} {{ "%.2f"|format(product.selling_price) }}</strong>
+                <small>Selling price per unit</small>
+            </div>
+
+            <div class="product-metric-card">
+                <span>Total Stock Value</span>
+                <strong>{{ business.currency }} {{ "%.2f"|format(product.quantity * product.buying_price) }}</strong>
+                <small>Based on buying price</small>
+            </div>
+
+        </div>
+
+        <!-- MAIN CONTENT GRID -->
+        <div class="product-details-layout">
+
+            <!-- PRODUCT INFORMATION -->
+            <section class="stat-card product-information-card">
+
+                <div class="details-section-heading">
+                    <div>
+                        <h2>Product Information</h2>
+                        <p>General product and inventory details.</p>
+                    </div>
+                </div>
+
+                <div class="product-information-grid">
+
+                    <div class="product-information-item">
+                        <span>Product Name</span>
+                        <strong>{{ product.name }}</strong>
+                    </div>
+
+                    <div class="product-information-item">
+                        <span>SKU / Product Code</span>
+                        <strong>{{ product.sku }}</strong>
+                    </div>
+
+                    <div class="product-information-item">
+                        <span>Category</span>
+                        <strong>{{ product.category or '-' }}</strong>
+                    </div>
+
+                    <div class="product-information-item">
+                        <span>Reorder Level</span>
+                        <strong>{{ product.reorder_level }} units</strong>
+                    </div>
+
+                    <div class="product-information-item">
+                        <span>Buying Price</span>
+                        <strong>{{ business.currency }} {{ "%.2f"|format(product.buying_price) }}</strong>
+                    </div>
+
+                    <div class="product-information-item">
+                        <span>Selling Price</span>
+                        <strong>{{ business.currency }} {{ "%.2f"|format(product.selling_price) }}</strong>
+                    </div>
+
+                    <div class="product-information-item">
+                        <span>Current Stock</span>
+                        <strong>{{ product.quantity }} units</strong>
+                    </div>
+
+                    <div class="product-information-item">
+                        <span>Stock Value</span>
+                        <strong>{{ business.currency }} {{ "%.2f"|format(product.quantity * product.buying_price) }}</strong>
+                    </div>
+
+                </div>
+
+                <!-- STOCK LEVEL -->
+                <div class="product-stock-level">
+
+                    <div class="stock-level-heading">
+                        <strong>Stock Level</strong>
+                        <span>{{ product.quantity }} / {{ product.reorder_level }} reorder threshold</span>
+                    </div>
+
+                    {% if product.reorder_level > 0 %}
+                        {% set stock_percentage = (product.quantity / product.reorder_level * 100)|int %}
+                    {% else %}
+                        {% set stock_percentage = 100 if product.quantity > 0 else 0 %}
+                    {% endif %}
+
+                    <div class="stock-progress-track">
+    <div class="stock-progress-fill
+        {% if product.quantity == 0 %}
+            stock-progress-empty
+        {% elif product.quantity <= product.reorder_level %}
+            stock-progress-low
+        {% else %}
+            stock-progress-good
+        {% endif %}"
+        style="width: 100%;">
+    </div>
+</div>
+                    </div>
+
+                    <small>
+                        {% if product.quantity == 0 %}
+                            This product is currently unavailable.
+                        {% elif product.quantity <= product.reorder_level %}
+                            Stock has reached or fallen below the reorder level.
+                        {% else %}
+                            Stock is currently above the reorder level.
+                        {% endif %}
+                    </small>
+
+                </div>
+
+                <!-- ACTIONS -->
+                <div class="product-detail-actions">
+
+                    {% if product.quantity <= product.reorder_level %}
+                    <a href="/stock?product_id={{ product.id }}" class="add-button">
+                        Restock Product
+                    </a>
+                    {% endif %}
+
+                    <a href="/edit-product/{{ product.id }}" class="edit-button">
+                        Edit Product
+                    </a>
+
+                    <a href="/product-label/{{ product.id }}" class="label-action-button">
+                        Print Product Label
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- PRODUCT IDENTIFICATION -->
+            <div class="product-identification-column">
+
+                <!-- QR CODE -->
+                <section class="stat-card identification-card">
+
+                    <div class="details-section-heading">
+                        <div>
+                            <h2>Product QR Code</h2>
+                            <p>Scan to identify this product.</p>
+                        </div>
+                    </div>
+
+                    <div class="qr-preview-container">
+                        <img
+                            src="/product-qr/{{ product.id }}?preview=1"
+                            alt="QR Code for {{ product.name }}"
+                            class="product-qr-image"
+                        >
+                    </div>
+
+                    <a href="/product-qr/{{ product.id }}"
+                       class="identification-download-button">
+                        Download QR Code
+                    </a>
+
+                </section>
+
+                <!-- BARCODE -->
+                <section class="stat-card identification-card">
+
+                    <div class="details-section-heading">
+                        <div>
+                            <h2>Product Barcode</h2>
+                            <p>Scan the barcode using the product SKU.</p>
+                        </div>
+                    </div>
+
+                    <div class="barcode-preview-container">
+                        <img
+                            src="/product-barcode/{{ product.id }}"
+                            alt="Barcode for {{ product.name }}"
+                            class="product-barcode-image"
+                        >
+                    </div>
+
+                    <a href="/product-barcode/{{ product.id }}"
+                       class="identification-download-button"
+                       download>
+                        Download Barcode
+                    </a>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

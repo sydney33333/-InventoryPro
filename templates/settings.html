@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Settings | InventoryPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <header class="topbar">
+        <h2>{{ settings.business_name }}</h2>
+        <span>Admin Dashboard</span>
+    </header>
+
+ {% include 'sidebar.html' %}
+
+    <main class="main-content settings-page">
+
+        <div class="settings-header">
+            <div>
+                <span class="page-eyebrow">SYSTEM CONFIGURATION</span>
+                <h1>Business Settings</h1>
+                <p>Manage your business profile and application preferences.</p>
+            </div>
+
+            <div class="settings-status">
+                <span class="status-dot"></span>
+                Configuration
+            </div>
+        </div>
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="settings-layout">
+
+            <!-- SETTINGS FORM -->
+            <section class="stat-card settings-form-card">
+
+                <div class="settings-section-heading">
+                    <div class="settings-icon">⚙</div>
+                    <div>
+                        <h2>Business Information</h2>
+                        <p>Update the details associated with your business.</p>
+                    </div>
+                </div>
+
+                <form action="/settings" method="POST" class="settings-form">
+
+                    <div class="settings-field full-width">
+                        <label for="business_name">Business Name <span>*</span></label>
+                        <input
+                            type="text"
+                            id="business_name"
+                            name="business_name"
+                            value="{{ settings.business_name or '' }}"
+                            placeholder="Enter your business name"
+                            required
+                        >
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="phone">Phone Number</label>
+                        <input
+                            type="text"
+                            id="phone"
+                            name="phone"
+                            value="{{ settings.phone or '' }}"
+                            placeholder="Enter phone number"
+                        >
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value="{{ settings.email or '' }}"
+                            placeholder="business@example.com"
+                        >
+                    </div>
+
+                    <div class="settings-field full-width">
+                        <label for="address">Business Address</label>
+                        <input
+                            type="text"
+                            id="address"
+                            name="address"
+                            value="{{ settings.address or '' }}"
+                            placeholder="Enter your business address"
+                        >
+                    </div>
+
+                    <div class="settings-field full-width">
+                        <label for="currency">Default Currency <span>*</span></label>
+                        <select id="currency" name="currency" required>
+                            <option value="KSh" {% if settings.currency == "KSh" %}selected{% endif %}>
+                                Kenyan Shilling (KSh)
+                            </option>
+                            <option value="USD" {% if settings.currency == "USD" %}selected{% endif %}>
+                                US Dollar (USD)
+                            </option>
+                            <option value="EUR" {% if settings.currency == "EUR" %}selected{% endif %}>
+                                Euro (EUR)
+                            </option>
+                            <option value="GBP" {% if settings.currency == "GBP" %}selected{% endif %}>
+                                British Pound (GBP)
+                            </option>
+                        </select>
+                        <small>Used when displaying product and inventory values.</small>
+                    </div>
+
+                    <div class="settings-form-actions">
+                        <button type="submit" class="add-button settings-save-button">
+                            Save Changes
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- BUSINESS PROFILE SUMMARY -->
+            <aside class="settings-side-panel">
+
+                <section class="stat-card business-profile-card">
+
+                    <span class="profile-label">BUSINESS PROFILE</span>
+
+                    <div class="business-profile-avatar">
+                        {{ (settings.business_name or 'I')[:1]|upper }}
+                    </div>
+
+                    <h2>{{ settings.business_name or 'Your Business' }}</h2>
+
+                    <p class="profile-description">
+                        InventoryPro business account
+                    </p>
+
+                    <div class="profile-divider"></div>
+
+                    <div class="profile-detail">
+                        <span>Phone Number</span>
+                        <strong>{{ settings.phone or 'Not provided' }}</strong>
+                    </div>
+
+                    <div class="profile-detail">
+                        <span>Email Address</span>
+                        <strong>{{ settings.email or 'Not provided' }}</strong>
+                    </div>
+
+                    <div class="profile-detail">
+                        <span>Currency</span>
+                        <strong>{{ settings.currency or 'Not set' }}</strong>
+                    </div>
+
+                </section>
+
+                <section class="stat-card settings-tip-card">
+                    <div class="tip-heading">
+                        <span>i</span>
+                        <h3>Settings Guide</h3>
+                    </div>
+
+                    <p>
+                        Keep your business information accurate to ensure your
+                        inventory reports and business documents display the
+                        correct details.
+                    </p>
+
+                    <div class="tip-note">
+                        Changes are saved when you select Save Changes.
+                    </div>
+                </section>
+
+            </aside>
+
+        </div>
+
+        <div class="settings-footer">
+            <span>InventoryPro</span>
+            <span>Business administration</span>
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

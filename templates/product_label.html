@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Label | InventoryPro</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="print-label-container">
+
+        <div class="product-label">
+
+            <h2>{{ product.name }}</h2>
+
+            <p><strong>SKU:</strong> {{ product.sku }}</p>
+
+            <p><strong>Category:</strong> {{ product.category or 'Uncategorised' }}</p>
+
+            <img
+                src="/product-qr/{{ product.id }}?preview=1"
+                alt="Product QR Code"
+                class="label-qr"
+            >
+<img
+    src="/product-barcode/{{ product.id }}"
+    alt="Product Barcode"
+    class="label-barcode"
+>
+            <p class="label-footer">InventoryPro</p>
+
+        </div>
+
+        <div class="print-actions">
+            <button onclick="window.print()">Print Label</button>
+            <a href="/product-details/{{ product.id }}">Back to Product</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

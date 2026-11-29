@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Analytics | InventoryPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <header class="topbar">
+        <h2>{{ business.business_name }}</h2>
+        <span>Admin Dashboard</span>
+    </header>
+
+    {% include 'sidebar.html' %}
+
+    <main class="main-content reports-page">
+
+        <!-- PAGE HEADER -->
+        <div class="reports-header">
+            <div>
+                <span class="reports-eyebrow">BUSINESS INTELLIGENCE</span>
+                <h1>Analytics & Reports</h1>
+                <p>Monitor inventory performance and business stock activity.</p>
+            </div>
+
+            <div class="reports-export-actions">
+                <a href="/download-excel" class="export-excel-button">
+                    <span>↓</span> Excel
+                </a>
+
+                <a href="/download-report" class="export-pdf-button">
+                    <span>↓</span> PDF Report
+                </a>
+            </div>
+        </div>
+
+        <!-- INVENTORY OVERVIEW -->
+        <section class="analytics-section">
+
+            <div class="analytics-section-heading">
+                <div>
+                    <h2>Inventory Overview</h2>
+                    <p>A snapshot of your current inventory performance.</p>
+                </div>
+            </div>
+
+            <div class="analytics-kpi-grid">
+
+                <div class="analytics-kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Total Products</span>
+                        <span class="kpi-icon kpi-blue">▦</span>
+                    </div>
+                    <strong>{{ total_products }}</strong>
+                    <small>Registered products</small>
+                </div>
+
+                <div class="analytics-kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Total Stock Units</span>
+                        <span class="kpi-icon kpi-purple">▤</span>
+                    </div>
+                    <strong>{{ total_stock }}</strong>
+                    <small>Available inventory units</small>
+                </div>
+
+                <div class="analytics-kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Inventory Value</span>
+                        <span class="kpi-icon kpi-green">◈</span>
+                    </div>
+                    <strong class="kpi-currency">
+                        {{ business.currency }} {{ "%.2f"|format(inventory_value) }}
+                    </strong>
+                    <small>Stock purchase value</small>
+                </div>
+
+                <div class="analytics-kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Total Movements</span>
+                        <span class="kpi-icon kpi-orange">↕</span>
+                    </div>
+                    <strong>{{ total_movements }}</strong>
+                    <small>Recorded transactions</small>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- STOCK HEALTH AND MOVEMENT -->
+        <div class="analytics-overview-grid">
+
+            <section class="analytics-panel">
+
+                <div class="analytics-panel-heading">
+                    <div>
+                        <h2>Stock Health</h2>
+                        <p>Current inventory availability.</p>
+                    </div>
+                    <span class="panel-indicator">Inventory status</span>
+                </div>
+
+                <div class="stock-health-list">
+
+                    <div class="stock-health-item">
+                        <div class="health-label">
+                            <span class="health-dot health-green"></span>
+                            <span>In Stock</span>
+                        </div>
+                        <strong>{{ total_products - low_stock - out_of_stock }}</strong>
+                        <small>Sufficient inventory</small>
+                    </div>
+
+                    <div class="stock-health-item">
+                        <div class="health-label">
+                            <span class="health-dot health-orange"></span>
+                            <span>Low Stock</span>
+                        </div>
+                        <strong>{{ low_stock }}</strong>
+                        <small>Reordering recommended</small>
+                    </div>
+
+                    <div class="stock-health-item">
+                        <div class="health-label">
+                            <span class="health-dot health-red"></span>
+                            <span>Out of Stock</span>
+                        </div>
+                        <strong>{{ out_of_stock }}</strong>
+                        <small>Restocking required</small>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="analytics-panel">
+
+                <div class="analytics-panel-heading">
+                    <div>
+                        <h2>Stock Movement</h2>
+                        <p>Total inventory units moved.</p>
+                    </div>
+                    <span class="panel-indicator">Movement summary</span>
+                </div>
+
+                <div class="movement-analytics">
+
+                    <div class="movement-analytics-card movement-in-card">
+                        <span class="movement-symbol">↑</span>
+                        <div>
+                            <small>Stock In</small>
+                            <strong>{{ stock_in_units }}</strong>
+                            <span>Units received</span>
+                        </div>
+                    </div>
+
+                    <div class="movement-analytics-card movement-out-card">
+                        <span class="movement-symbol">↓</span>
+                        <div>
+                            <small>Stock Out</small>
+                            <strong>{{ stock_out_units }}</strong>
+                            <span>Units issued</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <a href="/stock-history" class="analytics-history-link">
+                    View complete movement history →
+                </a>
+
+            </section>
+
+        </div>
+
+        <!-- LOW STOCK REPORT -->
+        <section class="analytics-table-panel">
+
+            <div class="analytics-table-heading">
+                <div>
+                    <h2>Low Stock Report</h2>
+                    <p>Products that have reached their reorder levels.</p>
+                </div>
+
+                <span class="table-status-label">
+                    {{ low_stock }} Low Stock
+                </span>
+            </div>
+
+            <div class="analytics-table-wrapper">
+                <table class="analytics-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>SKU</th>
+                            <th>Current Quantity</th>
+                            <th>Reorder Level</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for product in low_stock_products %}
+                        <tr>
+                            <td class="analytics-product-name">
+                                {{ product.name }}
+                            </td>
+                            <td>
+                                <span class="analytics-sku">{{ product.sku }}</span>
+                            </td>
+                            <td>
+                                <span class="quantity-warning">{{ product.quantity }}</span>
+                            </td>
+                            <td>{{ product.reorder_level }}</td>
+                            <td>
+                                <a href="/stock" class="analytics-restock-button">
+                                    Restock
+                                </a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="analytics-empty">
+                                No low-stock products found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- TOP RESTOCKED PRODUCTS -->
+        <section class="analytics-table-panel">
+
+            <div class="analytics-table-heading">
+                <div>
+                    <h2>Most Frequently Restocked Products</h2>
+                    <p>Products ranked by total units received.</p>
+                </div>
+
+                <span class="table-status-label table-neutral-label">
+                    Top Restocked
+                </span>
+            </div>
+
+            <div class="analytics-table-wrapper">
+                <table class="analytics-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Product</th>
+                            <th>SKU</th>
+                            <th>Total Units Restocked</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for product in top_restocked_products %}
+                        <tr>
+                            <td>
+                                <span class="analytics-rank">{{ loop.index }}</span>
+                            </td>
+                            <td class="analytics-product-name">
+                                {{ product.name }}
+                            </td>
+                            <td>
+                                <span class="analytics-sku">{{ product.sku }}</span>
+                            </td>
+                            <td class="analytics-units">
+                                {{ product.total_restocked }}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="analytics-empty">
+                                No restocking activity recorded yet.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <div class="reports-footer">
+            <span>InventoryPro Business Analytics</span>
+            <span>Inventory performance and movement records</span>
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

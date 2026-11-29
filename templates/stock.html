@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stock Management | InventoryPro</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+        <h2>{{ business.business_name }}</h2>
+        <span>Admin Dashboard</span>
+    </header>
+
+    <!-- SIDEBAR -->
+
+   {% include 'sidebar.html' %}
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content stock-page">
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-header">
+            <div>
+                <h1>Stock Management</h1>
+                <p>Record incoming and outgoing inventory movements.</p>
+            </div>
+        </div>
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- STOCK MANAGEMENT LAYOUT -->
+
+        <section class="stock-management-layout">
+
+            <!-- MOVEMENT FORM -->
+
+            <div class="stock-form-card">
+
+                <div class="stock-form-heading">
+                    <div>
+                        <h2>Record Stock Movement</h2>
+                        <p>Enter the details of your inventory transaction.</p>
+                    </div>
+
+                    <span class="stock-form-icon">↕</span>
+                </div>
+
+                <form action="/stock" method="POST" class="stock-entry-form">
+
+                    <div class="form-group">
+                        <label>Select Product</label>
+
+                        <select name="product_id" required>
+                            <option value="">Choose a product</option>
+
+                            {% for product in products %}
+                            <option value="{{ product.id }}"
+                                {% if selected_product_id == product.id %}selected{% endif %}>
+                                {{ product.name }} ({{ product.sku }})
+                            </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Movement Type</label>
+
+                        <select name="movement_type" required>
+                            <option value="">Choose movement type</option>
+                            <option value="IN">Stock In — Add inventory</option>
+                            <option value="OUT">Stock Out — Reduce inventory</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quantity</label>
+
+                        <input
+                            type="number"
+                            name="quantity"
+                            min="1"
+                            placeholder="Enter quantity"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label>Notes</label>
+
+                        <input
+                            type="text"
+                            name="notes"
+                            placeholder="Reason for stock movement"
+                        >
+                    </div>
+
+                    <div class="stock-form-footer">
+                        <span>Check product and quantity before submitting.</span>
+
+                        <button type="submit" class="add-button">
+                            Record Movement
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- INFORMATION PANEL -->
+
+            <div class="stock-information-card">
+
+                <h2>Stock Movement Guide</h2>
+
+                <div class="movement-guide-item stock-in-guide">
+                    <span class="movement-guide-symbol">+</span>
+
+                    <div>
+                        <strong>Stock In</strong>
+                        <p>Use when receiving new inventory from suppliers or other sources.</p>
+                    </div>
+                </div>
+
+                <div class="movement-guide-item stock-out-guide">
+                    <span class="movement-guide-symbol">−</span>
+
+                    <div>
+                        <strong>Stock Out</strong>
+                        <p>Use when inventory is sold, issued or removed from available stock.</p>
+                    </div>
+                </div>
+
+                <div class="stock-guide-note">
+                    <strong>Important</strong>
+                    <p>Always verify the selected product and quantity before recording a movement.</p>
+                </div>
+
+                <a href="/stock-history" class="stock-history-link">
+                    View Stock Movement History →
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

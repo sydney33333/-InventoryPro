@@ -1,0 +1,46 @@
+
+<aside class="sidebar">
+    <h3>INVENTORY MENU</h3>
+
+    <nav>
+        <a href="/"
+           class="{% if request.path == '/' %}active{% endif %}">
+            Dashboard
+        </a>
+
+        <a href="/products"
+           class="{% if request.path.startswith('/products') or request.path.startswith('/edit-product') or request.path.startswith('/product-') %}active{% endif %}">
+            Products
+        </a>
+
+        <a href="/categories"
+           class="{% if request.path.startswith('/categories') or request.path.startswith('/delete-category') %}active{% endif %}">
+            Categories
+        </a>
+
+        <a href="/suppliers"
+           class="{% if request.path.startswith('/suppliers') or request.path.startswith('/edit-supplier') or request.path.startswith('/delete-supplier') %}active{% endif %}">
+            Suppliers
+        </a>
+
+        <a href="/stock"
+           class="{% if request.path == '/stock' %}active{% endif %}">
+            Stock Management
+        </a>
+
+        <a href="/stock-history"
+           class="{% if request.path.startswith('/stock-history') %}active{% endif %}">
+            Stock History
+        </a>
+
+        <a href="/reports"
+           class="{% if request.path.startswith('/reports') %}active{% endif %}">
+            Reports
+        </a>
+
+        <a href="/settings"
+           class="{% if request.path.startswith('/settings') %}active{% endif %}">
+            Business Settings
+        </a>
+    </nav>
+</aside>

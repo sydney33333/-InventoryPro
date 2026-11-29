@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Dashboard | InventoryPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <header class="topbar">
+        <h2>{{ business.business_name }}</h2>
+        <span>Admin Dashboard</span>
+    </header>
+
+    {% include 'sidebar.html' %}
+    <main class="main-content dashboard-content">
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+            <div>
+                <h1>Business Overview</h1>
+                <p>Welcome to your business management dashboard.</p>
+            </div>
+        </div>
+
+        <!-- STATISTICS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total Products</h3>
+                <p>{{ total_products }}</p>
+                <span>Products registered</span>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Stock</h3>
+                <p>{{ total_stock }}</p>
+                <span>Units currently available</span>
+            </div>
+
+            <div class="stat-card">
+                <h3>Low Stock Items</h3>
+                <p>{{ low_stock }}</p>
+                <span>Items requiring attention</span>
+            </div>
+
+            <div class="stat-card inventory-value-card">
+                <h3>Inventory Value</h3>
+                <p>{{ business.currency }} {{ "%.2f"|format(inventory_value) }}</p>
+                <span>Total stock purchase value</span>
+            </div>
+
+        </section>
+
+        <!-- STOCK STATUS -->
+
+        <section class="stock-overview">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Stock Status Overview</h2>
+                    <p>Current distribution of your inventory.</p>
+                </div>
+            </div>
+
+            <div class="stock-overview-cards">
+
+                <div class="overview-card in-stock-card">
+                    <span>In Stock</span>
+                    <strong>{{ in_stock }}</strong>
+                    <small>Products sufficiently stocked</small>
+                </div>
+
+                <div class="overview-card low-stock-card">
+                    <span>Low Stock</span>
+                    <strong>{{ low_stock }}</strong>
+                    <small>Products needing attention</small>
+                </div>
+
+                <div class="overview-card out-stock-card">
+                    <span>Out of Stock</span>
+                    <strong>{{ out_of_stock }}</strong>
+                    <small>Products requiring restocking</small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MAIN DASHBOARD GRID -->
+
+        <section class="dashboard-panels-grid">
+
+            <!-- INVENTORY DISTRIBUTION -->
+
+            <div class="inventory-chart-section">
+
+                <div class="chart-heading">
+                    <h2>Inventory Distribution</h2>
+                    <p>Product stock status breakdown.</p>
+                </div>
+
+                <div class="inventory-chart-container">
+                    <canvas
+                        id="inventoryChart"
+                        data-in-stock="{{ in_stock }}"
+                        data-low-stock="{{ low_stock }}"
+                        data-out-of-stock="{{ out_of_stock }}">
+                    </canvas>
+                </div>
+
+            </div>
+
+            <!-- LOW STOCK ALERTS -->
+
+            <section class="low-stock-section">
+
+                <div class="low-stock-header">
+                    <div>
+                        <h2>Low Stock Alerts</h2>
+                        <span>{{ low_stock }} items need attention</span>
+                    </div>
+                </div>
+
+                <div class="compact-alert-list">
+
+                    {% for product in low_stock_products %}
+
+                    <div class="low-stock-item">
+
+                        <div class="alert-product-info">
+                            <strong>{{ product.name }}</strong>
+                            <span>SKU: {{ product.sku }}</span>
+                        </div>
+
+                        <div class="stock-warning">
+                            <strong>{{ product.quantity }} units left</strong>
+                            <span>Reorder level: {{ product.reorder_level }}</span>
+                        </div>
+
+                        <a href="/stock?product_id={{ product.id }}" class="add-button">
+                            Restock
+                        </a>
+
+                    </div>
+
+                    {% else %}
+
+                    <p class="no-low-stock">
+                        All products are sufficiently stocked!
+                    </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- OUT OF STOCK ALERTS -->
+
+        <section class="out-of-stock-section">
+
+            <div class="out-of-stock-header">
+                <h2>Out of Stock Alerts</h2>
+                <span>{{ out_of_stock }} products out of stock</span>
+            </div>
+
+            <div class="compact-alert-list">
+
+                {% for product in out_of_stock_products %}
+
+                <div class="out-of-stock-item">
+
+                    <div>
+                        <strong>{{ product.name }}</strong>
+                        <span>SKU: {{ product.sku }}</span>
+                    </div>
+
+                    <div class="out-of-stock-warning">
+                        <strong>0 units available</strong>
+                        <span>Urgent restocking required</span>
+                    </div>
+
+                    <a href="/stock?product_id={{ product.id }}" class="add-button">
+                        Restock
+                    </a>
+
+                </div>
+
+                {% else %}
+
+                <p class="no-out-of-stock">
+                    Great! No products are currently out of stock.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- RECENT ACTIVITY -->
+
+        <section class="recent-activity">
+
+            <!-- RECENT PRODUCTS -->
+
+            <div class="activity-column">
+                <h2>Recently Added Products</h2>
+
+                {% for product in recent_products %}
+
+                <div class="activity-item">
+
+                    <div>
+                        <strong>{{ product.name }}</strong>
+                        <span>SKU: {{ product.sku }}</span>
+                    </div>
+
+                    <small>{{ product.created_at }}</small>
+
+                </div>
+
+                {% else %}
+
+                <p>No products added yet.</p>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- RECENT STOCK MOVEMENTS -->
+
+            <div class="activity-column">
+                <h2>Recent Stock Movements</h2>
+
+                {% for movement in recent_movements %}
+
+                <div class="activity-item">
+
+                    <div>
+                        <strong>{{ movement.name }}</strong>
+                        <span>
+                            {{ movement.movement_type }}:
+                            {{ movement.quantity }}
+                            {% if movement.quantity == 1 %}unit{% else %}units{% endif %}
+                        </span>
+                    </div>
+
+                    <small>{{ movement.created_at }}</small>
+
+                </div>
+
+                {% else %}
+
+                <p>No stock movements yet.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- CHART.JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const chartCanvas = document.getElementById("inventoryChart");
+
+    if (chartCanvas && typeof Chart !== "undefined") {
+
+        const inStock = Number(chartCanvas.dataset.inStock);
+        const lowStock = Number(chartCanvas.dataset.lowStock);
+        const outOfStock = Number(chartCanvas.dataset.outOfStock);
+
+        new Chart(chartCanvas, {
+
+            type: "doughnut",
+
+            data: {
+                labels: ["In Stock", "Low Stock", "Out of Stock"],
+
+                datasets: [{
+                    data: [inStock, lowStock, outOfStock],
+
+                    backgroundColor: [
+                        "#16a36a",
+                        "#d97706",
+                        "#dc4545"
+                    ],
+
+                    borderWidth: 0,
+                    hoverOffset: 5
+                }]
+            },
+
+            options: {
+
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: "bottom",
+                        align: "center",
+
+                        labels: {
+                            boxWidth: 10,
+                            boxHeight: 10,
+                            padding: 12,
+
+                            font: {
+                                size: 11
+                            }
+                        }
+                    },
+
+                    tooltip: {
+                        enabled: true
+                    }
+                },
+
+                cutout: "68%"
+            }
+
+        });
+    }
+</script>
+
+</body>
+</html>
