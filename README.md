@@ -120,3 +120,20 @@ InventoryPro was developed as a practical portfolio project to demonstrate web a
 ---
 
 **InventoryPro – Smarter Inventory Management.**
+
+## 📸 Application Screenshots
+
+### Dashboard
+![InventoryPro Dashboard](screenshots/dashboard.png)
+
+### Product Management
+![Products](screenshots/products.png)
+
+### Stock Management
+![Stock Management](screenshots/stock-management.png)
+
+### Business Analytics & Reports
+![Reports](screenshots/reports.png)
+
+### Supplier Management
+![Suppliers](screenshots/supplier.png)

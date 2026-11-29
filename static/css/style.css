@@ -7169,3 +7169,1195 @@ tbody tr:hover {
         padding: 12px;
     }
 }
+
+/* =========================================
+   INVENTORYPRO - COMPACT DASHBOARD
+========================================= */
+
+.main-content.dashboard-compact-content {
+    width: auto;
+    max-width: none;
+    margin-left: 224px;
+    margin-right: 0;
+    padding: 16px 22px;
+    overflow-x: hidden;
+}
+
+.compact-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.compact-page-header h1 {
+    font-size: 23px;
+    margin-bottom: 3px;
+}
+
+.compact-page-header p {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.dashboard-date {
+    color: #64748b;
+    font-size: 11px;
+}
+
+/* STATISTICS */
+
+.compact-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.compact-stat-card {
+    background: #fff;
+    border: 1px solid #e5eaf1;
+    border-radius: 10px;
+    padding: 12px 14px;
+    min-width: 0;
+}
+
+.compact-stat-card span {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.compact-stat-card strong {
+    display: block;
+    font-size: 23px;
+    margin: 5px 0 2px;
+    color: #1e293b;
+    overflow-wrap: anywhere;
+}
+
+.compact-stat-card small {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+/* STOCK STATUS */
+
+.compact-stock-status {
+    background: #fff;
+    border: 1px solid #e5eaf1;
+    border-radius: 10px;
+    padding: 11px 15px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.compact-status-heading h2 {
+    font-size: 13px;
+    margin-bottom: 3px;
+}
+
+.compact-status-heading span {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.compact-status-items {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.compact-status-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: #64748b;
+}
+
+.compact-status-item strong {
+    color: #1e293b;
+    font-size: 15px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.green-dot { background: #16a36a; }
+.orange-dot { background: #d97706; }
+.red-dot { background: #dc4545; }
+
+/* MAIN GRID */
+
+.compact-main-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.5fr;
+    gap: 12px;
+    margin-bottom: 12px;
+    align-items: stretch;
+}
+
+.compact-panel {
+    background: #fff;
+    border: 1px solid #e5eaf1;
+    border-radius: 10px;
+    padding: 12px 14px;
+    min-width: 0;
+}
+
+.compact-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.compact-panel-heading h2 {
+    font-size: 13px;
+    color: #1e293b;
+}
+
+.compact-panel-heading p {
+    font-size: 10px;
+    color: #94a3b8;
+    margin-top: 3px;
+}
+
+/* CHART */
+
+.compact-chart-container {
+    height: 185px;
+    max-width: 100%;
+    position: relative;
+}
+
+.compact-chart-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ALERTS */
+
+.compact-alerts-panel {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 10px;
+    min-width: 0;
+}
+
+.compact-alert-panel {
+    min-height: 0;
+    padding: 10px 12px;
+}
+
+.compact-scroll-list {
+    max-height: 78px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.compact-alert-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-top: 1px solid #f1f5f9;
+}
+
+.compact-alert-row strong {
+    display: block;
+    font-size: 11px;
+    color: #334155;
+}
+
+.compact-alert-row small {
+    display: block;
+    font-size: 9px;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+.compact-alert-quantity {
+    text-align: right;
+}
+
+.compact-alert-row a {
+    font-size: 10px;
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.compact-empty-message {
+    color: #94a3b8;
+    font-size: 11px;
+    padding: 8px 0;
+}
+
+/* RECENT ACTIVITY */
+
+.compact-activity-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.compact-activity-panel {
+    padding: 11px 14px;
+}
+
+.compact-activity-list {
+    max-height: 100px;
+    overflow-y: auto;
+}
+
+.compact-activity-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+    border-top: 1px solid #f1f5f9;
+}
+
+.compact-activity-row strong {
+    display: block;
+    font-size: 11px;
+    color: #334155;
+}
+
+.compact-activity-row small {
+    display: block;
+    font-size: 9px;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+.compact-activity-row > small {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .main-content.dashboard-compact-content {
+        margin-left: 200px;
+        padding: 15px;
+    }
+
+    .compact-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .compact-main-grid {
+        grid-template-columns: 1fr 1.3fr;
+    }
+
+    .compact-status-items {
+        gap: 12px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .main-content.dashboard-compact-content {
+        margin-left: 0;
+        padding: 14px;
+    }
+
+    .compact-page-header {
+        align-items: flex-start;
+    }
+
+    .dashboard-date {
+        display: none;
+    }
+
+    .compact-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .compact-stock-status {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .compact-status-items {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .compact-main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .compact-chart-container {
+        height: 190px;
+    }
+
+    .compact-alerts-panel {
+        grid-template-rows: auto auto;
+    }
+
+    .compact-scroll-list {
+        max-height: 150px;
+    }
+
+    .compact-activity-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   INVENTORYPRO - EXTRA COMPACT DASHBOARD
+========================================= */
+
+.main-content.dashboard-compact-content {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+/* Header */
+.compact-page-header {
+    margin-bottom: 8px;
+}
+
+.compact-page-header h1 {
+    font-size: 20px;
+}
+
+.compact-page-header p {
+    font-size: 11px;
+}
+
+/* Statistics */
+.compact-stats {
+    gap: 9px;
+    margin-bottom: 9px;
+}
+
+.compact-stat-card {
+    padding: 9px 12px;
+}
+
+.compact-stat-card strong {
+    font-size: 20px;
+    margin: 3px 0 1px;
+}
+
+/* Stock status */
+.compact-stock-status {
+    padding: 8px 12px;
+    margin-bottom: 9px;
+}
+
+.compact-status-items {
+    gap: 18px;
+}
+
+/* Main panels */
+.compact-main-grid {
+    gap: 9px;
+    margin-bottom: 9px;
+}
+
+.compact-panel {
+    padding: 9px 11px;
+}
+
+.compact-panel-heading {
+    margin-bottom: 5px;
+}
+
+.compact-chart-container {
+    height: 155px;
+}
+
+/* Alerts */
+.compact-alerts-panel {
+    gap: 7px;
+}
+
+.compact-alert-panel {
+    padding: 8px 10px;
+}
+
+.compact-scroll-list {
+    max-height: 62px;
+}
+
+.compact-alert-row {
+    padding: 5px 0;
+    gap: 7px;
+}
+
+/* Recent activity */
+.compact-activity-panel {
+    padding: 8px 11px;
+}
+
+.compact-activity-list {
+    max-height: 75px;
+}
+
+.compact-activity-row {
+    padding: 4px 0;
+}
+
+/* Slightly tighter typography */
+.compact-panel-heading h2 {
+    font-size: 12px;
+}
+
+.compact-stat-card span,
+.compact-status-item {
+    font-size: 10px;
+}
+
+/* Smaller desktop heights */
+@media (min-width: 1001px) {
+    .compact-chart-container {
+        height: 145px;
+    }
+}
+
+/* Keep mobile comfortable */
+@media (max-width: 700px) {
+    .main-content.dashboard-compact-content {
+        padding: 12px;
+    }
+
+    .compact-chart-container {
+        height: 175px;
+    }
+
+    .compact-scroll-list {
+        max-height: 130px;
+    }
+
+    .compact-activity-list {
+        max-height: 100px;
+    }
+}
+
+/* =========================================
+   FINAL DASHBOARD HEIGHT REDUCTION
+========================================= */
+
+/* Stop the chart and alerts from stretching to equal height */
+.compact-main-grid {
+    align-items: start;
+}
+
+.compact-chart-panel {
+    align-self: start;
+}
+
+.compact-chart-container {
+    height: 125px;
+}
+
+/* Let each alert panel use only the space it needs */
+.compact-alerts-panel {
+    grid-template-rows: auto auto;
+    align-content: start;
+    gap: 8px;
+}
+
+.compact-alert-panel {
+    height: auto;
+    min-height: 0;
+    padding: 8px 11px;
+}
+
+.compact-scroll-list {
+    max-height: 42px;
+}
+
+/* Tighten alert rows */
+.compact-alert-row {
+    padding: 4px 0;
+}
+
+/* Bring recent activity closer */
+.compact-main-grid {
+    margin-bottom: 8px;
+}
+
+.compact-activity-grid {
+    gap: 9px;
+}
+
+.compact-activity-panel {
+    padding: 7px 10px;
+}
+
+.compact-activity-list {
+    max-height: 65px;
+}
+
+/* Desktop only */
+@media (min-width: 1001px) {
+    .compact-chart-container {
+        height: 125px;
+    }
+}
+
+/* =========================================
+   INVENTORYPRO - COMPACT PRODUCTS PAGE
+========================================= */
+
+.main-content.products-page {
+    width: auto;
+    max-width: none;
+    margin-left: 224px;
+    margin-right: 0;
+    padding: 13px 22px;
+    overflow-x: hidden;
+}
+
+/* PAGE HEADER */
+.products-page-header {
+    margin-bottom: 10px;
+}
+
+.products-page-header h1 {
+    font-size: 21px;
+    margin-bottom: 3px;
+}
+
+.products-page-header p {
+    font-size: 11px;
+}
+
+.products-header-actions .add-button {
+    padding: 8px 13px;
+    font-size: 11px;
+}
+
+/* SEARCH TOOLBAR */
+.products-toolbar {
+    margin-bottom: 10px;
+    padding: 9px 12px;
+}
+
+.products-toolbar .search-form {
+    gap: 7px;
+}
+
+.products-toolbar input {
+    height: 34px;
+    font-size: 11px;
+}
+
+.products-toolbar button,
+.products-toolbar .clear-search {
+    padding: 8px 12px;
+    font-size: 11px;
+}
+
+.products-count {
+    font-size: 10px;
+}
+
+/* PRODUCT REGISTRATION */
+.product-registration {
+    padding: 12px 14px;
+    margin-bottom: 10px;
+}
+
+.product-form-heading {
+    margin-bottom: 8px;
+}
+
+.product-form-heading h2 {
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+
+.product-form-heading p {
+    font-size: 10px;
+}
+
+.product-form-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px 12px;
+}
+
+.product-form-grid .form-group {
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+.product-form-grid label {
+    font-size: 10px;
+    margin-bottom: 4px;
+}
+
+.product-form-grid input,
+.product-form-grid select {
+    height: 32px;
+    padding: 6px 9px;
+    font-size: 11px;
+    min-width: 0;
+}
+
+.product-form-footer {
+    margin-top: 9px;
+    padding-top: 8px;
+}
+
+.product-form-footer span {
+    font-size: 10px;
+}
+
+.product-form-footer button {
+    padding: 8px 14px;
+    font-size: 11px;
+}
+
+/* INVENTORY TABLE */
+.products-table-card {
+    padding: 11px 12px;
+}
+
+.products-table-header {
+    margin-bottom: 7px;
+}
+
+.products-table-header h2 {
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+
+.products-table-header p {
+    font-size: 10px;
+}
+
+.products-table-container {
+    overflow-x: auto;
+}
+
+.products-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+}
+
+.products-table th {
+    padding: 9px 7px;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.products-table td {
+    padding: 8px 7px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.products-table td strong {
+    font-size: 10px;
+}
+
+.products-table .product-sku {
+    font-size: 9px;
+}
+
+.products-table .action-buttons {
+    gap: 4px;
+}
+
+.products-table .action-buttons a,
+.products-table .action-buttons button {
+    padding: 5px 7px;
+    font-size: 9px;
+}
+
+.products-table .in-stock,
+.products-table .low-stock,
+.products-table .out-of-stock {
+    font-size: 9px;
+    padding: 4px 6px;
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+    .main-content.products-page {
+        margin-left: 200px;
+        padding: 13px 15px;
+    }
+
+    .product-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+    .main-content.products-page {
+        margin-left: 0;
+        padding: 12px;
+    }
+
+    .products-page-header {
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .products-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .products-toolbar .search-form {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .product-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .product-form-footer {
+        align-items: flex-start;
+        gap: 8px;
+        flex-direction: column;
+    }
+
+    .products-table {
+        min-width: 950px;
+    }
+}
+
+/* =========================================
+   PRODUCTS PAGE - ULTRA COMPACT LAYOUT
+========================================= */
+
+@media (min-width: 1001px) {
+
+    .main-content.products-page {
+        padding: 9px 18px !important;
+    }
+
+    /* Header */
+    .products-page-header {
+        margin-bottom: 6px !important;
+    }
+
+    .products-page-header h1 {
+        font-size: 19px !important;
+        margin-bottom: 1px !important;
+    }
+
+    .products-page-header p {
+        font-size: 10px !important;
+        margin: 0 !important;
+    }
+
+    /* Search */
+    .products-toolbar {
+        padding: 6px 10px !important;
+        margin-bottom: 7px !important;
+    }
+
+    .products-toolbar input {
+        height: 29px !important;
+    }
+
+    .products-toolbar button,
+    .products-toolbar .clear-search {
+        padding: 6px 10px !important;
+    }
+
+    /* Add product form */
+    .product-registration {
+        padding: 8px 11px !important;
+        margin-bottom: 7px !important;
+    }
+
+    .product-form-heading {
+        margin-bottom: 5px !important;
+    }
+
+    .product-form-heading h2 {
+        font-size: 13px !important;
+    }
+
+    .product-form-heading p {
+        font-size: 9px !important;
+    }
+
+    .product-form-grid {
+        gap: 5px 10px !important;
+    }
+
+    .product-form-grid label {
+        font-size: 9px !important;
+        margin-bottom: 2px !important;
+    }
+
+    .product-form-grid input,
+    .product-form-grid select {
+        height: 27px !important;
+        padding: 4px 7px !important;
+        font-size: 10px !important;
+    }
+
+    .product-form-footer {
+        margin-top: 5px !important;
+        padding-top: 5px !important;
+    }
+
+    .product-form-footer span {
+        font-size: 9px !important;
+    }
+
+    .product-form-footer button {
+        padding: 6px 11px !important;
+    }
+
+    /* Inventory table */
+    .products-table-card {
+        padding: 8px 10px !important;
+    }
+
+    .products-table-header {
+        margin-bottom: 4px !important;
+    }
+
+    .products-table-header h2 {
+        font-size: 13px !important;
+    }
+
+    .products-table-header p {
+        font-size: 9px !important;
+    }
+
+    .products-table th {
+        padding: 7px 5px !important;
+        font-size: 8px !important;
+    }
+
+    .products-table td {
+        padding: 6px 5px !important;
+        font-size: 9px !important;
+    }
+
+    .products-table .action-buttons a,
+    .products-table .action-buttons button {
+        padding: 4px 5px !important;
+        font-size: 8px !important;
+    }
+
+    .products-table .in-stock,
+    .products-table .low-stock,
+    .products-table .out-of-stock {
+        font-size: 8px !important;
+        padding: 3px 5px !important;
+    }
+}
+
+/* =========================================
+   INVENTORYPRO - COMPACT REPORTS PAGE
+========================================= */
+
+.main-content.reports-page {
+    width: auto;
+    max-width: none;
+    margin-left: 224px;
+    margin-right: 0;
+    padding: 12px 20px;
+    overflow-x: hidden;
+}
+
+/* PAGE HEADER */
+.reports-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.reports-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.reports-header h1 {
+    font-size: 21px;
+    margin: 3px 0;
+}
+
+.reports-header p {
+    font-size: 11px;
+}
+
+.reports-export-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.reports-export-actions a {
+    padding: 7px 11px;
+    font-size: 10px;
+}
+
+/* SECTION HEADINGS */
+.analytics-section {
+    margin-bottom: 9px;
+}
+
+.analytics-section-heading {
+    margin-bottom: 6px;
+}
+
+.analytics-section-heading h2 {
+    font-size: 13px;
+}
+
+.analytics-section-heading p {
+    font-size: 10px;
+}
+
+/* KPI CARDS */
+.analytics-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.analytics-kpi-card {
+    padding: 10px 12px;
+    min-width: 0;
+}
+
+.kpi-top {
+    margin-bottom: 5px;
+}
+
+.kpi-label {
+    font-size: 10px;
+}
+
+.kpi-icon {
+    width: 25px;
+    height: 25px;
+    font-size: 12px;
+}
+
+.analytics-kpi-card > strong {
+    font-size: 20px;
+}
+
+.analytics-kpi-card .kpi-currency {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.analytics-kpi-card small {
+    font-size: 9px;
+}
+
+/* STOCK HEALTH AND MOVEMENT */
+.analytics-overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-bottom: 9px;
+}
+
+.analytics-panel {
+    padding: 10px 12px;
+    min-width: 0;
+}
+
+.analytics-panel-heading {
+    margin-bottom: 8px;
+}
+
+.analytics-panel-heading h2 {
+    font-size: 13px;
+}
+
+.analytics-panel-heading p,
+.panel-indicator {
+    font-size: 9px;
+}
+
+.stock-health-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.stock-health-item {
+    padding: 5px 7px;
+}
+
+.health-label {
+    font-size: 10px;
+}
+
+.stock-health-item strong {
+    display: block;
+    font-size: 18px;
+    margin: 3px 0;
+}
+
+.stock-health-item small {
+    font-size: 9px;
+}
+
+.movement-analytics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.movement-analytics-card {
+    padding: 7px 9px;
+    gap: 8px;
+}
+
+.movement-symbol {
+    font-size: 17px;
+}
+
+.movement-analytics-card small,
+.movement-analytics-card span {
+    font-size: 9px;
+}
+
+.movement-analytics-card strong {
+    font-size: 18px;
+}
+
+.analytics-history-link {
+    display: inline-block;
+    margin-top: 7px;
+    font-size: 10px;
+}
+
+/* REPORT TABLES */
+.analytics-table-panel {
+    padding: 9px 11px;
+    margin-bottom: 8px;
+}
+
+.analytics-table-heading {
+    margin-bottom: 5px;
+}
+
+.analytics-table-heading h2 {
+    font-size: 12px;
+}
+
+.analytics-table-heading p {
+    font-size: 9px;
+}
+
+.table-status-label {
+    font-size: 9px;
+    padding: 4px 7px;
+}
+
+.analytics-table-wrapper {
+    max-height: 105px;
+    overflow-y: auto;
+    overflow-x: auto;
+}
+
+.analytics-table {
+    width: 100%;
+    font-size: 10px;
+}
+
+.analytics-table th {
+    padding: 6px 8px;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.analytics-table td {
+    padding: 6px 8px;
+    font-size: 10px;
+}
+
+.analytics-table .analytics-sku {
+    font-size: 9px;
+}
+
+.analytics-restock-button {
+    padding: 4px 8px;
+    font-size: 9px;
+}
+
+.analytics-empty {
+    padding: 9px !important;
+}
+
+/* FOOTER */
+.reports-footer {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 5px;
+    font-size: 9px;
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+    .main-content.reports-page {
+        margin-left: 200px;
+        padding: 12px 14px;
+    }
+
+    .analytics-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+    .main-content.reports-page {
+        margin-left: 0;
+        padding: 12px;
+    }
+
+    .reports-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .analytics-overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stock-health-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .analytics-table-wrapper {
+        max-height: 180px;
+    }
+
+    .reports-footer {
+        flex-direction: column;
+        gap: 4px;
+    }
+}
