@@ -1,4 +1,6 @@
 import sqlite3
+import psycopg
+import os
 from flask import Flask, render_template, request, redirect, url_for, flash, send_file
 from database import initialize_db, get_db_connection
 from io import BytesIO
@@ -20,7 +22,10 @@ import barcode
 from barcode.writer import ImageWriter
 
 app = Flask(__name__)
-app.secret_key = "inventorypro-secret-key-change-this-later"
+app.secret_key = os.environ.get(
+    "SECRET_KEY",
+    "inventorypro-local-development-key"
+)
 
 
 # BUSINESS SETTINGS AVAILABLE TO ALL TEMPLATES
@@ -312,7 +317,7 @@ def add_product():
 
         conn.commit()
 
-    except sqlite3.IntegrityError:
+    except (sqlite3.IntegrityError, psycopg.IntegrityError):
         conn.rollback()
         flash(
             "Unable to add product. This SKU may already exist.",
@@ -1123,6 +1128,7 @@ def business_settings():
 
 
 # RUN APPLICATION
+initialize_db()
+
 if __name__ == "__main__":
-    initialize_db()
-    app.run(debug=True)
+    app.run(debug=not bool(os.environ.get("VERCEL")))
