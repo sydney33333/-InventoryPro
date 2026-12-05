@@ -89,7 +89,7 @@ def login():
         password = request.form.get("password", "")
 
         admin_username = os.environ.get("ADMIN_USERNAME")
-        password_hash = os.environ.get("ADMIN_PASSWORD_HASH")
+        password_hash = os.environ.get("ADMIN_PASSWORD_HASH", "").strip()
 
         if (
             admin_username
