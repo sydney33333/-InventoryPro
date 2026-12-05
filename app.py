@@ -1,7 +1,9 @@
 import sqlite3
 import psycopg
 import os
-from flask import Flask, render_template, request, redirect, url_for, flash, send_file
+from flask import Flask, render_template, request, redirect, url_for, flash, send_file, session
+import hmac
+from werkzeug.security import check_password_hash
 from database import initialize_db, get_db_connection
 from io import BytesIO
 from reportlab.lib import colors
@@ -31,6 +33,20 @@ app.secret_key = os.environ.get(
     "SECRET_KEY",
     "inventorypro-local-development-key"
 )
+app.secret_key = os.environ.get(
+    "SECRET_KEY",
+    "inventorypro-local-development-key"
+)
+
+@app.before_request
+def require_login():
+    allowed_endpoints = ("login", "static")
+
+    if request.endpoint in allowed_endpoints:
+        return
+
+    if not session.get("logged_in"):
+        return redirect(url_for("login", next=request.path))
 
 
 # BUSINESS SETTINGS AVAILABLE TO ALL TEMPLATES
@@ -45,6 +61,45 @@ def inject_business_settings():
     conn.close()
 
     return dict(business=business)
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if session.get("logged_in"):
+        return redirect(url_for("dashboard"))
+
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+
+        admin_username = os.environ.get("ADMIN_USERNAME")
+        password_hash = os.environ.get("ADMIN_PASSWORD_HASH")
+
+        if (
+            admin_username
+            and password_hash
+            and hmac.compare_digest(username, admin_username)
+            and check_password_hash(password_hash, password)
+        ):
+            session.clear()
+            session["logged_in"] = True
+            session["username"] = username
+
+            next_url = request.form.get("next", "")
+
+            if next_url.startswith("/") and not next_url.startswith("//"):
+                return redirect(next_url)
+
+            return redirect(url_for("dashboard"))
+
+        flash("Invalid username or password.")
+
+    return render_template("login.html")
+
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("login"))
 
 
 # DASHBOARD
