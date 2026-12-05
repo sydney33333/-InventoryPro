@@ -3,7 +3,7 @@ import psycopg
 import os
 from flask import Flask, render_template, request, redirect, url_for, flash, send_file, session
 import hmac
-from werkzeug.security import check_password_hash
+import hashlib
 from database import initialize_db, get_db_connection
 from io import BytesIO
 from reportlab.lib import colors
@@ -37,7 +37,24 @@ app.secret_key = os.environ.get(
     "SECRET_KEY",
     "inventorypro-local-development-key"
 )
+def verify_admin_password(password, stored_hash):
+    try:
+        method, salt, expected_hash = stored_hash.split("$", 2)
 
+        if method != "pbkdf2:sha256:1000000":
+            return False
+
+        actual_hash = hashlib.pbkdf2_hmac(
+            "sha256",
+            password.encode("utf-8"),
+            salt.encode("utf-8"),
+            1000000
+        ).hex()
+
+        return hmac.compare_digest(actual_hash, expected_hash)
+
+    except (ValueError, AttributeError):
+        return False
 @app.before_request
 def require_login():
     allowed_endpoints = ("login", "static")
@@ -78,7 +95,7 @@ def login():
             admin_username
             and password_hash
             and hmac.compare_digest(username, admin_username)
-            and check_password_hash(password_hash, password)
+           and verify_admin_password(password, password_hash)
         ):
             session.clear()
             session["logged_in"] = True
