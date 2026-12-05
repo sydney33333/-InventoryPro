@@ -1,6 +1,7 @@
 
 import os
 import sqlite3
+from psycopg.rows import tuple_row
 
 # --------------------------------------------------
 # PostgreSQL row support
@@ -15,9 +16,9 @@ class HybridRow(dict):
 
 
 def hybrid_row_factory(cursor):
-    column_names = [column.name for column in cursor.description]
 
     def make_row(values):
+        column_names = [column.name for column in cursor.description]
         return HybridRow(zip(column_names, values))
 
     return make_row
@@ -49,9 +50,17 @@ class PostgresConnection:
     def close(self):
         self.connection.close()
 
+
 def get_db_connection():
 
     database_url = os.environ.get("DATABASE_URL")
+
+    # Never allow production to fall back to temporary SQLite.
+    if os.environ.get("VERCEL") and not database_url:
+        raise RuntimeError(
+            "DATABASE_URL is missing. Configure Neon PostgreSQL "
+            "in your Vercel environment variables."
+        )
 
     if database_url:
         import psycopg
@@ -63,9 +72,11 @@ def get_db_connection():
 
         return PostgresConnection(connection)
 
+    # SQLite is only for local development.
     conn = sqlite3.connect("inventory.db")
     conn.row_factory = sqlite3.Row
     return conn
+
 
 
 

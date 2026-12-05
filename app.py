@@ -22,6 +22,11 @@ import barcode
 from barcode.writer import ImageWriter
 
 app = Flask(__name__)
+if os.environ.get("VERCEL") and not os.environ.get("SECRET_KEY"):
+    raise RuntimeError(
+        "SECRET_KEY is missing. Configure it in Vercel environment variables."
+    )
+
 app.secret_key = os.environ.get(
     "SECRET_KEY",
     "inventorypro-local-development-key"
@@ -901,7 +906,7 @@ def add_category():
         )
         conn.commit()
 
-    except sqlite3.IntegrityError:
+    except (sqlite3.IntegrityError, psycopg.IntegrityError):
         conn.close()
         flash("This category already exists.", "error")
         return redirect(url_for("categories"))
