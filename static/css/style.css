@@ -8423,25 +8423,36 @@
 ===================================== */
 
 .mobile-menu-toggle {
-    display: block !important;
+    display: none !important;
 }
 
 @media (max-width: 768px) {
 
     .mobile-menu-toggle {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 42px;
-        height: 42px;
-        border: none;
-        border-radius: 8px;
-        background: #1e293b;
-        color: white;
-        font-size: 23px;
-        cursor: pointer;
-        margin-right: 12px;
-    }
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 8px;
+    background: #1e293b;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    margin-right: 12px;
+}
+.topbar {
+    position: relative;
+    z-index: 1100;
+}
+
+.mobile-menu-toggle {
+    position: relative;
+    z-index: 1101;
+    pointer-events: auto;
+    flex-shrink: 0;
+}
 
     .topbar {
         display: flex;
