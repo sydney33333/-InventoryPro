@@ -1,33 +1,67 @@
 # InventoryPro – Inventory Management System
 
-InventoryPro is a web-based inventory management application built with Python and Flask. It helps businesses manage products, monitor stock movements, organize suppliers and categories, and generate inventory reports.
+**A modern, web-based inventory management system built with Python and Flask.**
 
-## Features
+InventoryPro helps businesses manage products, monitor stock levels, track inventory movements, organize suppliers and categories, and generate useful inventory reports through a centralized dashboard.
 
-- **Dashboard:** View key inventory statistics, stock alerts, and recent activity.
-- **Product Management:** Add, edit, view, search, and delete products.
-- **Stock Management:** Record incoming and outgoing stock movements.
-- **Stock History:** Track inventory transactions and movement records.
-- **Low Stock Alerts:** Identify products that have reached their reorder levels.
-- **Out-of-Stock Alerts:** Identify products with zero available stock.
-- **Category Management:** Create, update, and manage product categories.
-- **Supplier Management:** Maintain supplier information and link suppliers to products.
-- **Reports:** Generate and export inventory reports in PDF and Excel formats.
-- **Barcode Generation:** Generate product barcodes.
-- **QR Code Generation:** Generate QR codes for products.
-- **Product Labels:** Generate printable product labels.
-- **Business Settings:** Manage business information and application settings.
-- **Stock Validation:** Prevent stock-out transactions that exceed available inventory.
+## Live Demo
 
-## Technologies Used
+**[Launch InventoryPro](https://inventory-pro-ruddy-five.vercel.app/)**
 
-- Python
-- Flask
-- SQLite
-- HTML5
-- CSS3
-- JavaScript
-- Chart.js
+## Key Features
+
+### Dashboard
+- View total products and stock quantities.
+- Monitor low-stock and out-of-stock items.
+- View inventory distribution and recent activity.
+- Access important inventory information from one dashboard.
+
+### Product Management
+- Add, view, search, edit, and delete products.
+- Organize products by category and supplier.
+- Generate product barcodes and QR codes.
+- Create printable product labels.
+
+### Stock Management
+- Record incoming and outgoing stock movements.
+- Track inventory transactions.
+- Validate stock quantities before processing reductions.
+- Prevent transactions that exceed available stock.
+
+### Stock History
+- Review previous stock movements.
+- Track inventory changes and transaction records.
+
+### Categories and Suppliers
+- Create, edit, and delete product categories.
+- Maintain supplier information.
+- Associate suppliers with products.
+
+### Reports and Analytics
+- Generate inventory reports.
+- Export reports in PDF and Excel formats.
+- Identify low-stock and out-of-stock products.
+
+### Business Settings
+- Manage business information and application settings.
+
+### Authentication and Navigation
+- Administrator login and logout.
+- Protected application pages.
+- Responsive navigation for mobile devices.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| Flask | Web application framework |
+| PostgreSQL (Neon) | Database management |
+| HTML5 | Page structure |
+| CSS3 | Styling and responsive layouts |
+| JavaScript | Interactive functionality |
+| Chart.js | Dashboard visualizations |
+| Vercel | Application deployment |
 
 ## Project Structure
 
@@ -36,6 +70,7 @@ inventory-management-system/
 │
 ├── app.py
 ├── database.py
+├── requirements.txt
 ├── README.md
 │
 ├── templates/
@@ -63,7 +98,7 @@ inventory-management-system/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/sydney33333/-InventoryPro.git
 ```
 
 ### 2. Navigate to the project directory
@@ -92,13 +127,17 @@ venv\Scripts\Activate
 pip install -r requirements.txt
 ```
 
-### 6. Run the application
+### 6. Configure the database
+
+Configure your PostgreSQL database connection using the environment settings required by the application.
+
+### 7. Run the application
 
 ```bash
 python app.py
 ```
 
-### 7. Open the application
+### 8. Open the application
 
 Visit:
 
@@ -106,34 +145,60 @@ Visit:
 http://127.0.0.1:5000
 ```
 
+## Application Screenshots
+
+Screenshots of the application can be found in the `screenshots/` directory.
+
+### Dashboard
+
+![InventoryPro Dashboard](screenshots/dashboard.png)
+
+### Product Management
+
+![Product Management](screenshots/products.png)
+
+### Stock Management
+
+![Stock Management](screenshots/stock-management.png)
+
+### Reports and Analytics
+
+![Inventory Reports](screenshots/reports.png)
+
+### Supplier Management
+
+![Supplier Management](screenshots/supplier.png)
+
+## Deployment
+
+InventoryPro is deployed on **Vercel**, with a **Neon PostgreSQL** database.
+
+Live application: https://inventory-pro-ruddy-five.vercel.app/
+
 ## Project Purpose
 
-InventoryPro was developed as a practical portfolio project to demonstrate web application development, database management, inventory operations, and responsive user interface design using Python and Flask.
+InventoryPro was developed as a practical portfolio project to demonstrate:
+
+- Full-stack web application development.
+- Python and Flask backend development.
+- Relational database integration.
+- CRUD operations and inventory management.
+- Authentication and application security.
+- Responsive user interface design.
+- Data visualization and report generation.
+- Application deployment.
 
 ## Future Improvements
 
-- User authentication and role-based access.
+- Role-based access for multiple employees.
+- Automated low-stock notifications.
 - Advanced inventory analytics.
-- Automated inventory notifications.
-- Cloud database integration.
+- Additional business performance insights.
+
+## Repository
+
+[View InventoryPro Source Code on GitHub](https://github.com/sydney33333/-InventoryPro.git)
 
 ---
 
 **InventoryPro – Smarter Inventory Management.**
-
-## 📸 Application Screenshots
-
-### Dashboard
-![InventoryPro Dashboard](screenshots/dashboard.png)
-
-### Product Management
-![Products](screenshots/products.png)
-
-### Stock Management
-![Stock Management](screenshots/stock-management.png)
-
-### Business Analytics & Reports
-![Reports](screenshots/reports.png)
-
-### Supplier Management
-![Suppliers](screenshots/supplier.png)
