@@ -42,8 +42,12 @@
            class="{% if request.path.startswith('/settings') %}active{% endif %}">
             Business Settings
         </a>
-    </nav>
+ </nav>
+
+<div style="margin-top: auto; padding: 15px 10px; border-top: 1px solid #ddd;">
+    <a href="/logout" style="color: #dc3545; text-decoration: none; display: block;">
+        ↪ Logout
+    </a>
+</div>
+
 </aside>
-<a href="/logout">
-    Logout
-</a>
