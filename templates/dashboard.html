@@ -13,8 +13,7 @@
 
    <header class="topbar">
     <button type="button"
-            class="mobile-menu-toggle"
-            onclick="document.querySelector('.sidebar').classList.toggle('mobile-open'); alert(document.querySelector('.sidebar').className)"
+            class="mobile-menu-toggle"onclick="const menu = document.querySelector('.sidebar'); menu.classList.toggle('mobile-open'); menu.style.setProperty('display', menu.classList.contains('mobile-open') ? 'flex' : 'none', 'important');"
             aria-label="Toggle navigation">
         ☰
     </button>
