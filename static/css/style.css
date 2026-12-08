@@ -8361,3 +8361,33 @@ tbody tr:hover {
         gap: 4px;
     }
 }
+
+/* =====================================
+   INVENTORYPRO - SIDEBAR LOGOUT FIX
+===================================== */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar nav {
+    flex: 0 0 auto;
+}
+
+.sidebar > div {
+    margin-top: auto !important;
+}
+
+.sidebar > div a {
+    display: flex;
+    align-items: center;
+    padding: 12px 11px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.sidebar > div a:hover {
+    background: #fef2f2;
+}
