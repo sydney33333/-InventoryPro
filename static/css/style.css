@@ -8482,3 +8482,9 @@
         width: 100% !important;
     }
 }
+/* HIDE MOBILE MENU ON LAPTOP AND DESKTOP */
+@media screen and (min-width: 769px) {
+    .topbar .mobile-menu-toggle {
+        display: none !important;
+    }
+}
