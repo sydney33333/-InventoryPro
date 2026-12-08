@@ -14,7 +14,7 @@
    <header class="topbar">
     <button type="button"
             class="mobile-menu-toggle"
-            onclick="alert('Hamburger button is working!'); document.querySelector('.sidebar').classList.toggle('mobile-open')"
+            onclick="document.querySelector('.sidebar').classList.toggle('mobile-open'); alert(document.querySelector('.sidebar').className)"
             aria-label="Toggle navigation">
         ☰
     </button>
